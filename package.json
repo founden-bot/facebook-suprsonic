@@ -1,0 +1,53 @@
+{
+  "name": "facebook-suprsonic",
+  "version": "0.1.0",
+  "description": "Download public Facebook Page videos, Reels, fb.watch links, and up-to-12-hour Facebook Live recordings as MP4 or MP3/M4A, transcribe audio, and generate SRT/VTT subtitles from Node.js. Zero runtime dependencies, no Facebook login or cookies.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "bin": {
+    "facebook-suprsonic": "bin/cli.js"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "bin/cli.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.*js"
+  },
+  "keywords": [
+    "facebook",
+    "facebook-video",
+    "facebook-video-downloader",
+    "facebook-live",
+    "facebook-live-downloader",
+    "facebook-reels",
+    "fb-watch",
+    "facebook-mp4",
+    "facebook-mp3",
+    "facebook-transcript",
+    "video-downloader",
+    "video-api",
+    "nodejs",
+    "suprsonic"
+  ],
+  "homepage": "https://suprsonic.ai/facebook-video-downloader?utm_source=facebook-suprsonic&utm_medium=github",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/founden-bot/facebook-suprsonic.git"
+  },
+  "author": "Suprsonic <support@suprsonic.ai>"
+}
