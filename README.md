@@ -1,0 +1,104 @@
+# Facebook Video & Live Recording Download API for Node.js
+
+`facebook-suprsonic` downloads public Facebook Page videos, Facebook Reels, `fb.watch` short links, and finished Facebook Live recordings (up to 12 hours, standard H.264/AAC MP4 or MP3/M4A audio), transcribes audio directly from the URL, and generates SRT/WebVTT subtitles.
+
+Zero runtime dependencies (Node 18+ `fetch`), no Facebook login, no session cookies, no headless browser, and no residential proxies to maintain.
+
+Need a browser workflow for bulk Facebook downloads or Live archives? Use [suprsonic.ai/facebook-video-downloader](https://suprsonic.ai/facebook-video-downloader?utm_source=facebook-suprsonic&utm_medium=github) (bulk MP4/MP3), [suprsonic.ai/facebook-live-downloader](https://suprsonic.ai/facebook-live-downloader?utm_source=facebook-suprsonic&utm_medium=github) (Live archive monitor), or compare options at [suprsonic.ai/compare/facebook-video-download-api](https://suprsonic.ai/compare/facebook-video-download-api?utm_source=facebook-suprsonic&utm_medium=github).
+
+```js
+import { downloadFacebookVideo } from "facebook-suprsonic";
+
+const res = await downloadFacebookVideo("https://www.facebook.com/watch/?v=1012816858107946", {
+  quality: "720",
+  format: "mp4",
+  outputDir: "./videos",
+});
+console.log(res.savedPath, res.downloadUrl);
+```
+
+## Install
+
+```bash
+npm install facebook-suprsonic
+export SUPRSONIC_API_KEY=omk_...
+```
+
+A key comes with **25 free credits** once your email is confirmed (no card, enough for 8 videos): [get a free API key](https://suprsonic.ai/get-api-key?utm_source=facebook-suprsonic&utm_medium=npm).
+
+## Download Facebook Videos, Reels, and Live Archives
+
+```js
+import { downloadFacebookVideo, getFacebookVideoInfo } from "facebook-suprsonic";
+
+// Full MP4 download (3 credits; accepts full URL, fb.watch link, or numeric video ID)
+const video = await downloadFacebookVideo("https://www.facebook.com/watch/?v=1012816858107946", {
+  quality: "720",
+  format: "mp4",
+  outputDir: "./videos",
+});
+
+// Audio only as MP3 (2 credits)
+const audio = await downloadFacebookVideo("1012816858107946", {
+  format: "mp3",
+  outputDir: "./audio",
+});
+
+// Metadata only (1 credit)
+const info = await getFacebookVideoInfo("https://www.facebook.com/watch/?v=1012816858107946");
+console.log(info.title, info.duration_seconds);
+```
+
+## Transcribe or Generate SRT/VTT Subtitles Directly
+
+Pass a public Facebook video or finished Live recording URL straight to `transcribeFacebookVideo` or `generateFacebookSubtitles` without downloading the file locally:
+
+```js
+import { transcribeFacebookVideo, generateFacebookSubtitles } from "facebook-suprsonic";
+
+const transcript = await transcribeFacebookVideo("https://www.facebook.com/watch/?v=1012816858107946");
+console.log(transcript.text);
+
+const { subtitles } = await generateFacebookSubtitles("https://www.facebook.com/watch/?v=1012816858107946", {
+  format: "srt",
+});
+console.log(subtitles);
+```
+
+## CLI
+
+```bash
+# Save MP4 (3 credits)
+npx facebook-suprsonic https://www.facebook.com/watch/?v=1012816858107946 --out ./videos
+
+# Save MP3 audio (2 credits)
+npx facebook-suprsonic https://www.facebook.com/watch/?v=1012816858107946 --audio --out ./audio
+
+# Print metadata JSON (1 credit)
+npx facebook-suprsonic https://www.facebook.com/watch/?v=1012816858107946 --info
+
+# Print transcript (3 credits up to 10 min)
+npx facebook-suprsonic https://www.facebook.com/watch/?v=1012816858107946 --transcribe
+
+# Print SRT subtitles (2 credits up to 10 min)
+npx facebook-suprsonic https://www.facebook.com/watch/?v=1012816858107946 --subtitles srt
+```
+
+## Pricing
+
+| Action | Credits | Notes |
+|---|---|---|
+| Download Facebook video / Reel / Live as MP4 | 3 credits | Any length up to 12 hours (H.264/AAC) |
+| Download audio only as MP3 or M4A | 2 credits | Direct extraction |
+| Fetch metadata (`getFacebookVideoInfo`) | 1 credit | Title, uploader, duration, thumbnail |
+| Transcribe video from URL | 3 credits | First 10 min (+1 cr per extra 2 min), speaker labels & timestamps |
+| Generate SRT / WebVTT subtitles | 2 credits | First 10 min (+1 cr per extra 2 min) |
+| Private, deleted, or failed request | **0 credits** | Failed calls are never billed |
+
+25 credits are free on email confirmation. Non-expiring one-time credit packs start at **$9 for 500 credits** (~166 videos) and **$25 for 2,000 credits** (~666 videos), with no monthly subscription ([see plans and packs](https://suprsonic.ai/plans?utm_source=facebook-suprsonic&utm_medium=npm)).
+
+## Scope
+
+Works on public Facebook Page videos, public Facebook Reels, `fb.watch` links, and finished public Facebook Live recordings (and also supports YouTube, TikTok, Instagram, X, and 1,000+ other sites). Private groups, friends-only posts, and deleted videos return a clear error and cost 0 credits.
+
+Made by [Suprsonic](https://suprsonic.ai/compare/facebook-video-download-api?utm_source=facebook-suprsonic&utm_medium=npm), MIT licensed, not affiliated with Facebook or Meta.
