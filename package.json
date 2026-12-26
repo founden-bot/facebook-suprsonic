@@ -1,6 +1,6 @@
 {
   "name": "facebook-suprsonic",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Download public Facebook Page videos, Reels, fb.watch links, and up-to-12-hour Facebook Live recordings as MP4 or MP3/M4A, transcribe audio, and generate SRT/VTT subtitles from Node.js. Zero runtime dependencies, no Facebook login or cookies.",
   "license": "MIT",
   "type": "module",
