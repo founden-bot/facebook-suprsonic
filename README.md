@@ -102,3 +102,20 @@ npx facebook-suprsonic https://www.facebook.com/watch/?v=1012816858107946 --subt
 Works on public Facebook Page videos, public Facebook Reels, `fb.watch` links, and finished public Facebook Live recordings (and also supports YouTube, TikTok, Instagram, X, and 1,000+ other sites). Private groups, friends-only posts, and deleted videos return a clear error and cost 0 credits.
 
 Made by [Suprsonic](https://suprsonic.ai/compare/facebook-video-download-api?utm_source=facebook-suprsonic&utm_medium=npm), MIT licensed, not affiliated with Facebook or Meta.
+
+## Run in Docker (`linux/amd64` & `linux/arm64`)
+
+Run from any server, Mac, Linux host, or CI pipeline with zero Node setup or proxies:
+
+```bash
+docker run --rm \
+  -v "$PWD/videos:/videos" \
+  -e SUPRSONIC_API_KEY="omk_your_key" \
+  suprsonicai/facebook-video-downloader "https://www.facebook.com/watch/?v=10153231379946729" --out /videos
+```
+
+- **Docker Hub:** `suprsonicai/facebook-video-downloader:latest`
+- **GHCR:** `ghcr.io/founden-bot/facebook-suprsonic:latest`
+- **Browser tool:** [suprsonic.ai/facebook-video-downloader](https://suprsonic.ai/facebook-video-downloader?utm_source=dockerhub&utm_medium=facebook_video_downloader)
+- **Free API key (25 credits, no card):** [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=dockerhub&utm_medium=facebook-video-downloader)
+- **Pro Annual Pass ($290 for 24,000 non-expiring credits):** [suprsonic.ai/get-api-key?buy_pack=annual_pro_290](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=dockerhub&utm_medium=facebook-video-downloader)
