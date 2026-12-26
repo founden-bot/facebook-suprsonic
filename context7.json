@@ -1,0 +1,16 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "facebook-suprsonic (Facebook Videos, Reels & Live Recordings Downloader SDK)",
+  "description": "Download public Facebook Page videos, Reels, fb.watch links, and up-to-12-hour Facebook Live recordings via Suprsonic.",
+  "folders": [
+    "."
+  ],
+  "excludeFolders": [
+    ".git",
+    "node_modules"
+  ],
+  "rules": [
+    "Install via `npm install facebook-suprsonic`. Set `SUPRSONIC_API_KEY` (25 free credits, no card: https://suprsonic.ai/get-api-key). Failed downloads cost $0.",
+    "Try live with zero login at https://suprsonic.ai/playground. Hosted Video MCP Server: https://suprsonic.ai/v1/mcp/video."
+  ]
+}
