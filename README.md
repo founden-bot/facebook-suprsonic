@@ -1,4 +1,4 @@
-# Facebook Video & Live Recording Download API for Node.js
+# Facebook Video Download API for Python and Node.js, Live recordings included
 
 `facebook-suprsonic` downloads public Facebook Page videos, Facebook Reels, `fb.watch` short links, and finished Facebook Live recordings (up to 12 hours, standard H.264/AAC MP4 or MP3/M4A audio), transcribes audio directly from the URL, and generates SRT/WebVTT subtitles.
 
@@ -15,6 +15,28 @@ const res = await downloadFacebookVideo("https://www.facebook.com/watch/?v=10128
   outputDir: "./videos",
 });
 console.log(res.savedPath, res.downloadUrl);
+```
+
+## In Python
+
+```python
+import os
+import requests
+
+video = requests.post(
+    "https://suprsonic.ai/v1/video/download",
+    headers={"Authorization": f"Bearer {os.environ['SUPRSONIC_API_KEY']}"},
+    json={"url": "https://www.facebook.com/watch/?v=1012816858107946", "quality": "720"},
+    timeout=180,
+).json()["data"]
+print(video["filename"], video["download_url"])  # the MP4, behind a link that works for an hour
+```
+
+`"format": "mp3"` or `"m4a"` gives the sound alone. [`examples/download.py`](examples/download.py) does the whole job with nothing to
+install: it waits for a long video, saves the file and says why when one is refused.
+
+```bash
+python examples/download.py "https://www.facebook.com/watch/?v=1012816858107946"
 ```
 
 ## Install
